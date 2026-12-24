@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DISCIPLINEX: books, free tools and a community for building discipline through prayer, learning, work and training.">
+  <title>DISCIPLINEX | Build Your Discipline</title>
+
+  <!-- Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #050507;
+      --white: #f5f3ff;
+      --muted: #8e8b9a;
+      --purple: #a98bff;
+      --line: rgba(255,255,255,.1);
+      --green: #7dffb2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--white);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.7; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #mind {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; padding: 18px 7%;
+      background: rgba(5,5,7,.7); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -1px; }
+    .logo span { color: var(--purple); }
+    .nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .85rem; transition: color .25s; }
+    .nav-links a:hover, .nav-links a.current { color: var(--white); }
+    .pill {
+      background: var(--white); color: #08080b !important;
+      padding: 10px 20px; border-radius: 50px; font-weight: 800;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .pill:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(169,139,255,.3); }
+
+    main { position: relative; z-index: 1; }
+
+    /* Only the page matching the URL hash is shown */
+    .page { display: none; min-height: 75vh; padding: 90px 7%; max-width: 1000px; }
+    .page.active { display: block; animation: fadeIn .6s ease; }
+
+    .label {
+      display: block; color: var(--purple);
+      font-size: .7rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 900; line-height: 1.02; letter-spacing: -3px; margin-bottom: 26px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin: 46px 0 16px; }
+    h3 { font-size: 1.15rem; margin: 26px 0 8px; }
+    p { color: var(--muted); margin-bottom: 16px; max-width: 680px; }
+    ul, ol { color: var(--muted); margin: 0 0 18px 22px; max-width: 680px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--white); }
+    .grad {
+      background: linear-gradient(100deg, #fff 5%, #b9a2ff 55%, #8262e8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { font-size: 1.1rem; color: #b8b5c4; max-width: 620px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; margin: 8px 8px 8px 0; border-radius: 50px;
+      font-size: .8rem; font-weight: 800; cursor: pointer;
+      background: var(--white); color: #08080b; border: 1px solid var(--white);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .btn.ghost { background: transparent; color: var(--white); border-color: var(--line); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(169,139,255,.3); }
+    .btn.small { padding: 10px 18px; font-size: .7rem; }
+
+    /* CARDS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 30px; }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 28px 24px; min-height: 200px;
+      background: linear-gradient(145deg, #14141b, #0c0c10);
+      border: 1px solid var(--line); border-radius: 14px;
+      transition: transform .3s, border-color .3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(169,139,255,.5); }
+    .card .num { color: #696777; font-size: .7rem; font-weight: 800; letter-spacing: 1px; }
+    .card h3 { font-size: 1.25rem; margin: 14px 0 8px; color: var(--white); }
+    .card p { font-size: .9rem; margin: 0; }
+    .card .more { display: block; margin-top: 18px; color: var(--purple); font-size: .7rem; font-weight: 800; letter-spacing: 1px; }
+    .card.book { background: radial-gradient(circle at 30% 20%, #3b2a66, #14101f 65%); }
+    .card.soon { opacity: .55; }
+    .card.soon:hover { transform: none; }
+    .tag { color: var(--purple); font-size: .65rem; font-weight: 800; letter-spacing: 1.5px; }
+
+    .box {
+      margin-top: 36px; padding: 30px; border-radius: 16px;
+      border: 1px solid rgba(169,139,255,.3); background: rgba(16,16,21,.85);
+    }
+    .box p:last-child { margin-bottom: 0; }
+
+    .ad-slot { margin: 40px 0; min-height: 120px; }
+
+    .steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-left: 52px; margin-bottom: 22px; }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--purple); color: #08080b; font-weight: 900;
+    }
+
+    /* TRACKER */
+    .tracker {
+      max-width: 720px; margin-top: 30px; padding: 34px; border-radius: 16px;
+      background: linear-gradient(145deg, #14141b, #0c0c10);
+      border: 1px solid var(--line);
+    }
+    .tracker-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .today { color: var(--muted); font-size: .9rem; }
+    .streak { font-size: 1.05rem; margin-top: 4px; color: var(--white); }
+    .streak strong { color: var(--green); }
+    .score { font-size: 1.7rem; font-weight: 900; color: var(--purple); }
+    .progress { height: 8px; background: #1a1a24; border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #8262e8, #b9a2ff);
+      transition: width .4s ease;
+    }
+    .habit-list li { border-bottom: 1px solid var(--line); margin: 0; }
+    .habit-list label {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 4px; cursor: pointer; color: var(--white);
+    }
+    .habit-list input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 22px; height: 22px; flex-shrink: 0; cursor: pointer;
+      border: 2px solid var(--muted); border-radius: 6px;
+      display: grid; place-items: center; transition: all .2s;
+    }
+    .habit-list input[type="checkbox"]:checked {
+      background: var(--purple); border-color: var(--purple);
+    }
+    .habit-list input[type="checkbox"]:checked::after {
+      content: ""; width: 6px; height: 11px;
+      border: solid #08080b; border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+    .habit-list li.done span { color: var(--muted); text-decoration: line-through; }
+    .tracker-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; margin-top: 24px;
+    }
+    .tracker-foot p { font-style: italic; font-size: .9rem; margin: 0; }
+
+    footer {
+      position: relative; z-index: 1;
+      padding: 40px 7%; border-top: 1px solid var(--line);
+      background: rgba(5,5,7,.9);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      font-size: .75rem; color: var(--muted);
+    }
+    footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a:hover { color: var(--white); }
+    footer .logo { font-size: 1.2rem; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 700px) {
+      .nav-links a:not(.pill) { display: none; }
+      .page { padding: 60px 6%; }
+      .tracker { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="mind"></canvas>
+
+  <nav>
+    <a href="#home" class="logo">DISCIPLINE<span>X</span></a>
+    <div class="nav-links">
+      <a href="#pillars" data-link="pillars">Pillars</a>
+      <a href="#mind-control" data-link="mind-control">Mind</a>
+      <a href="#tracker" data-link="tracker">Tracker</a>
+      <a href="#articles" data-link="articles">Articles</a>
+      <a href="#books" data-link="books">Books</a>
+      <a href="#free" data-link="free">Free</a>
+      <a href="#rules" data-link="rules">Rules</a>
+      <a href="#about" data-link="about">About</a>
+      <a href="#contact" data-link="contact">Contact</a>
+      <a href="https://discord.gg/pJfhJX5w" target="_blank" rel="noopener" class="pill">Join Discord</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="page" id="home">
+      <span class="label">DISCIPLINE IS A LIFESTYLE</span>
+      <h1>BUILD YOUR<br><span class="grad">DISCIPLINE.</span><br>EVERY DAY.</h1>
+      <p class="lead">Your life changes when your habits change. DISCIPLINEX teaches a simple daily structure: pray, learn, work and train, and do it together with people who want the same thing.</p>
+      <a href="#tracker" class="btn">Start today ↗</a>
+      <a href="https://discord.gg/pJfhJX5w" target="_blank" rel="noopener" class="btn ghost">Join the Discord</a>
+
+      <div class="grid">
+        <a href="#pillars" class="card"><div><span class="num">01</span><h3>Pray</h3><p>Start with stillness and purpose.</p></div><span class="more">READ MORE ↗</span></a>
+        <a href="#pillars" class="card"><div><span class="num">02</span><h3>Learn</h3><p>Read and study a little every day.</p></div><span class="more">READ MORE ↗</span></a>
+        <a href="#pillars" class="card"><div><span class="num">03</span><h3>Work</h3><p>Do the important task before the easy one.</p></div><span class="more">READ MORE ↗</span></a>
+        <a href="#pillars" class="card"><div><span class="num">04</span><h3>Train</h3><p>Keep your body strong and your routine steady.</p></div><span class="more">READ MORE ↗</span></a>
+      </div>
+    </section>
+
+    <!-- PILLARS -->
+    <section class="page" id="pillars">
+      <span class="label">THE FOUNDATION</span>
+      <h1>PRAY. LEARN.<br><span class="grad">WORK. TRAIN.</span></h1>
+      <p class="lead">Discipline is easier when it is shared. These four pillars give your day a shape, and each one supports the others.</p>
+
+      <h2>Pray</h2>
+      <p>Begin each day by pausing and deciding what matters. Prayer or quiet reflection gives your actions a reason, which makes it easier to keep going when motivation drops.</p>
+
+      <h2>Learn</h2>
+      <p>Spend time each day on something that improves you: a book, a course, a skill. Even twenty minutes a day adds up to real progress over a year.</p>
+
+      <h2>Work</h2>
+      <p>Choose the most important task first and finish it before checking messages or scrolling. Consistent effort on one priority beats scattered effort on many.</p>
+
+      <h2>Train</h2>
+      <p>Move your body every day, even if it is only a short walk. Physical training builds the same habit of showing up that you need for everything else.</p>
+
+      <div class="box">
+        <h3>Do it together</h3>
+        <p>Discipline grows faster in a group. Share your daily progress in the Discord community, and encourage people who are struggling.</p>
+        <a href="https://discord.gg/pJfhJX5w" target="_blank" rel="noopener" class="btn">Join the community ↗</a>
+      </div>
+    </section>
+
+    <!-- MIND CONTROL -->
+    <section class="page" id="mind-control">
+      <span class="label">MIND CONTROL</span>
+      <h1>CONTROL YOUR <span class="grad">MIND.</span></h1>
+      <p class="lead">Your mind will argue for comfort every single time. Discipline means you don't have to win every argument. You only have to follow the steps.</p>
+
+      <ol class="steps">
+        <li><strong>Notice the urge</strong><br>When you feel the pull to quit, scroll or skip, name it silently: "This is an urge, not a command."</li>
+        <li><strong>Create a 10-second gap</strong><br>Count backward from ten. Feelings peak and fade. Your job is to not act during the peak.</li>
+        <li><strong>Ask the future question</strong><br>"Will the version of me in one year be proud of this choice?" Let the answer decide, not the mood.</li>
+        <li><strong>Take one small action</strong><br>Do the first two minutes of the task. Action creates the feeling, not the reverse.</li>
+        <li><strong>Log it</strong><br>Mark the win in your tracker. What gets seen gets repeated, and proof builds identity.</li>
+      </ol>
+
+      <div class="box">
+        <h3>Motivation is fuel. Discipline is the engine.</h3>
+        <p>Motivation comes and goes with the weather. Build systems that work on bad days: a fixed wake-up time, a fixed workout, a fixed place to work. Make the right action the easy action.</p>
+      </div>
+    </section>
+
+    <!-- TRACKER -->
+    <section class="page" id="tracker">
+      <span class="label">DAILY TRACKER</span>
+      <h1>TODAY'S <span class="grad">CHECKLIST.</span></h1>
+      <p class="lead">Tick each habit when it is done. Your progress saves on this device. A day counts toward your streak once half the habits are checked.</p>
+
+      <div class="tracker">
+        <div class="tracker-head">
+          <div>
+            <p class="today" id="todayLabel"></p>
+            <p class="streak">Streak: <strong id="streakCount">0</strong> days</p>
+          </div>
+          <div class="score" id="scoreText">0/8</div>
+        </div>
+
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+        <ul class="habit-list" id="habitList"></ul>
+
+        <div class="tracker-foot">
+          <p id="motivate">Every check is a vote for who you are becoming.</p>
+          <button class="btn ghost small" id="resetBtn">Reset today</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section class="page" id="articles">
+      <span class="label">ARTICLES</span>
+      <h1>READ &amp; <span class="grad">BUILD.</span></h1>
+      <p class="lead">Practical articles on discipline. Start with the first step, then move on to the rest.</p>
+
+      <div class="grid">
+        <a href="#article-notebook" class="card"><div><span class="num">STEP 01</span><h3>Get a notebook</h3><p>The first step to discipline is writing things down.</p></div><span class="more">READ ↗</span></a>
+        <a href="#article-private" class="card"><div><span class="num">STEP 02</span><h3>Find your private place</h3><p>Give your notebook and your focus a quiet, dedicated space.</p></div><span class="more">READ ↗</span></a>
+        <a href="#article-habits" class="card"><div><span class="num">STEP 03</span><h3>Start small, repeat daily</h3><p>Why tiny habits beat big promises.</p></div><span class="more">READ ↗</span></a>
+      </div>
+    </section>
+
+    <section class="page" id="article-notebook">
+      <span class="label">STEP 01 / ARTICLE</span>
+      <h1>Get a <span class="grad">notebook.</span></h1>
+      <p class="lead">If you want to become disciplined, start by writing. A notebook turns vague intentions into clear actions you can check off.</p>
+
+      <h2>Why a notebook works</h2>
+      <p>What you write, you remember. What you plan, you can measure. A notebook gives you a record of your days, so you can see progress even when you feel stuck.</p>
+
+      <h2>What to write each day</h2>
+      <ul>
+        <li>Your one most important task</li>
+        <li>What you prayed or reflected on</li>
+        <li>What you learned</li>
+        <li>How you trained or moved</li>
+        <li>One thing you did well and one thing to improve</li>
+      </ul>
+
+      <div class="ad-slot">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Next step</h2>
+      <p>Once you have a notebook, choose a private place to use it every day.</p>
+      <a href="#article-private" class="btn">Step 02: Find your private place ↗</a>
+    </section>
+
+    <section class="page" id="article-private">
+      <span class="label">STEP 02 / ARTICLE</span>
+      <h1>Find your <span class="grad">private place.</span></h1>
+      <p class="lead">A consistent place helps your brain know it is time to focus.</p>
+
+      <h2>Choose one spot</h2>
+      <p>Pick a corner, a desk, or a chair that is only for your notebook and your work. Keep your phone out of reach while you use it.</p>
+
+      <h2>Keep it simple</h2>
+      <ol class="steps">
+        <li><strong>Clear the space</strong><br>Remove anything that is not needed for focus.</li>
+        <li><strong>Keep the notebook there</strong><br>Leave it where you will see it each day.</li>
+        <li><strong>Use it at the same time</strong><br>Routine makes discipline automatic.</li>
+      </ol>
+      <a href="#article-habits" class="btn">Step 03: Start small ↗</a>
+    </section>
+
+    <section class="page" id="article-habits">
+      <span class="label">STEP 03 / ARTICLE</span>
+      <h1>Start small, <span class="grad">repeat daily.</span></h1>
+      <p class="lead">Big promises fade. Small actions done every day build a strong character.</p>
+
+      <h2>Make it easy to start</h2>
+      <p>Choose a habit you can finish in five minutes. Once you start, it is easier to continue. Increase the difficulty slowly over time.</p>
+
+      <h2>Do not break the chain</h2>
+      <p>Mark each day you complete your routine. Missing one day is normal. The goal is never missing two in a row.</p>
+    </section>
+
+    <!-- BOOKS -->
+    <section class="page" id="books">
+      <span class="label">THE LIBRARY</span>
+      <h1>BOOKS ON <span class="grad">DISCIPLINE.</span></h1>
+      <p class="lead">Five premium guides and workbooks from THE DISCIPLINE SYSTEM, built to help you act on discipline one day at a time.</p>
+
+      <div class="grid">
+        <a href="books/01_Habit_Building_Guide.pdf" target="_blank" rel="noopener" class="card book">
+          <div><span class="tag">BOOK 01 · PREMIUM GUIDE</span><h3>Habit Building Guide</h3><p>Start small, build daily cues, and turn action into a new lifestyle.</p></div>
+          <span class="more">VIEW BOOK ↗</span>
+        </a>
+        <a href="books/02_Morning_Routine_Guide.pdf" target="_blank" rel="noopener" class="card book">
+          <div><span class="tag">BOOK 02 · PREMIUM GUIDE</span><h3>Morning Routine Guide</h3><p>Design a morning that creates energy, focus and momentum.</p></div>
+          <span class="more">VIEW BOOK ↗</span>
+        </a>
+        <a href="books/03_Focus_and_Productivity_Guide.pdf" target="_blank" rel="noopener" class="card book">
+          <div><span class="tag">BOOK 03 · PREMIUM GUIDE</span><h3>Focus &amp; Productivity Guide</h3><p>Eliminate distractions and get deep work done in less time.</p></div>
+          <span class="more">VIEW BOOK ↗</span>
+        </a>
+        <a href="books/04_30-Day_Discipline_Challenge.pdf" target="_blank" rel="noopener" class="card book">
+          <div><span class="tag">BOOK 04 · PREMIUM WORKBOOK</span><h3>30-Day Discipline Challenge</h3><p>Daily tasks, check-ins and reflection pages for a full month.</p></div>
+          <span class="more">VIEW BOOK ↗</span>
+        </a>
+        <a href="books/05_Goal_and_Habit_Tracker.pdf" target="_blank" rel="noopener" class="card book">
+          <div><span class="tag">BOOK 05 · PREMIUM WORKBOOK</span><h3>Goal &amp; Habit Tracker</h3><p>Set goals, track every habit, and review progress in one place.</p></div>
+          <span class="more">VIEW BOOK ↗</span>
+        </a>
+        <div class="card book soon">
+          <div><span class="tag">BOOK 06</span><h3>Coming soon</h3><p>The next book in the library.</p></div>
+          <span class="more">COMING SOON</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE DOWNLOADS -->
+    <section class="page" id="free">
+      <span class="label">FREE TOOLS</span>
+      <h1>FREE <span class="grad">DOWNLOADS.</span></h1>
+      <p class="lead">Start without spending anything. Print these, fill them in, and use them every day.</p>
+
+      <div class="grid">
+        <a href="downloads/06_Daily_Planner_FREE.pdf" download class="card">
+          <div><span class="tag">FREE · PDF</span><h3>Daily Planner</h3><p>Set your one-sentence focus, your top 3 priorities, and a time-blocked schedule.</p></div>
+          <span class="more">DOWNLOAD ↓</span>
+        </a>
+        <a href="downloads/07_Weekly_Review_Sheet_FREE.pdf" download class="card">
+          <div><span class="tag">FREE · PDF</span><h3>Weekly Review Sheet</h3><p>Look back honestly, score your rules and fix the system, not your character.</p></div>
+          <span class="more">DOWNLOAD ↓</span>
+        </a>
+        <a href="downloads/08_Habit_Checklist_FREE.pdf" download class="card">
+          <div><span class="tag">FREE · PDF</span><h3>Habit Checklist</h3><p>Track up to three habits for the week, with a minimum version for bad days.</p></div>
+          <span class="more">DOWNLOAD ↓</span>
+        </a>
+      </div>
+
+      <div class="box">
+        <h3>Want the full system?</h3>
+        <p>The free tools are a starting point. The premium books go deeper into habits, mornings, focus and a 30-day challenge.</p>
+        <a href="#books" class="btn">See the books ↗</a>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="page" id="rules">
+      <span class="label">THE RULES</span>
+      <h1>NO <span class="grad">EXCUSES.</span></h1>
+      <p class="lead">These rules apply to everyone on this path, no matter who you are or where you start.</p>
+
+      <ol class="steps">
+        <li><strong>Don't negotiate with yourself before you act.</strong></li>
+        <li><strong>Tired, busy or unmotivated is not a reason to skip.</strong> It is the reason to do the minimum.</li>
+        <li><strong>Blame nobody.</strong> Your results are the feedback of your decisions.</li>
+        <li><strong>Refuse the habits that keep you small:</strong> scrolling in bed, complaining, waiting for the perfect moment.</li>
+        <li><strong>Never miss twice.</strong> One missed day is an accident. Two is the start of a new habit.</li>
+        <li><strong>Finish what you start,</strong> even when it is slower than you hoped.</li>
+      </ol>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="about">
+      <span class="label">ABOUT</span>
+      <h1>ABOUT <span class="grad">DISCIPLINEX.</span></h1>
+
+      <h2>Who we are</h2>
+      <p>I am LOSTX. I make stickman story videos and animations, and I write about discipline, mindset and self-control.</p>
+
+      <h2>What you will find</h2>
+      <p>Practical articles, books and free tools, and a community that pursues discipline together through prayer, learning, work and training.</p>
+
+      <h2>Say hello</h2>
+      <p><a href="mailto:meevgang926@gmail.com" style="color:var(--purple)">meevgang926@gmail.com</a></p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" id="contact">
+      <span class="label">GET IN TOUCH</span>
+      <h1>CONTACT <span class="grad">US.</span></h1>
+      <h2>Email</h2>
+      <p><a href="mailto:meevgang926@gmail.com" style="color:var(--purple)">meevgang926@gmail.com</a></p>
+      <a class="btn" href="mailto:meevgang926@gmail.com?subject=Hello%20DISCIPLINEX">Send an email ↗</a>
+      <a class="btn ghost" href="https://discord.gg/pJfhJX5w" target="_blank" rel="noopener">Join the Discord</a>
+    </section>
+
+    <!-- TERMS -->
+    <section class="page" id="terms">
+      <span class="label">LEGAL INFORMATION</span>
+      <h1>TERMS AND <span class="grad">CONDITIONS.</span></h1>
+      <p>Last updated: December 22, 2026</p>
+      <h2>Using this site</h2>
+      <p>By using this website you agree to these terms. Use it lawfully and do not try to damage or disrupt it.</p>
+      <h2>Content</h2>
+      <p>Unless stated otherwise, content here belongs to DISCIPLINEX. Do not copy, resell or re-upload it without permission. Paid books and workbooks are for personal use.</p>
+      <h2>Links</h2>
+      <p>We are not responsible for the content of other websites we link to, including Discord and third-party sellers.</p>
+      <h2>No warranty</h2>
+      <p>The site is provided as is. We cannot promise it will always be available or free of errors.</p>
+      <h2>Changes</h2>
+      <p>We may update these terms and will change the date above.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:meevgang926@gmail.com" style="color:var(--purple)">meevgang926@gmail.com</a></p>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="page" id="privacy">
+      <span class="label">LEGAL INFORMATION</span>
+      <h1>PRIVACY <span class="grad">POLICY.</span></h1>
+      <p>Last updated: December 22, 2026</p>
+      <h2>What we collect</h2>
+      <p>If you email us, we receive your email address and message. We do not require accounts. The daily tracker stores your checkmarks only on your own device.</p>
+      <h2>Advertising</h2>
+      <p>This site uses Google AdSense to show ads. Google and its partners may use cookies and similar technology to show ads based on your prior visits to this and other sites. You can manage ad personalization in Google's Ads Settings.</p>
+      <h2>How we use it</h2>
+      <p>We use your email only to reply to you. We do not sell it.</p>
+      <h2>Hosting</h2>
+      <p>Our hosting provider may record technical data such as IP address and browser type.</p>
+      <h2>Your choices</h2>
+      <p>Email us to ask to see or delete your messages.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:meevgang926@gmail.com" style="color:var(--purple)">meevgang926@gmail.com</a></p>
+    </section>
+
+    <!-- COOKIES -->
+    <section class="page" id="cookies">
+      <span class="label">LEGAL INFORMATION</span>
+      <h1>COOKIE <span class="grad">POLICY.</span></h1>
+      <p>Last updated: December 22, 2026</p>
+      <h2>Cookies</h2>
+      <p>Cookies are small files a website can store on your device.</p>
+      <h2>What we use</h2>
+      <p>This site's own code does not set cookies. The tracker uses your browser's local storage to remember your checkmarks. Google AdSense may set cookies to show and measure ads.</p>
+      <h2>Managing cookies</h2>
+      <p>You can block or delete cookies in your browser settings, and manage ad personalization in Google's Ads Settings.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:meevgang926@gmail.com" style="color:var(--purple)">meevgang926@gmail.com</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      <span class="logo">DISCIPLINE<span>X</span></span>
+      <p style="margin-top:8px">BUILD YOUR DISCIPLINE. EVERY DAY.</p>
+    </div>
+    <div class="links">
+      <a href="#books">Books</a>
+      <a href="#free">Free</a>
+      <a href="#tracker">Tracker</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#cookies">Cookies</a>
+      <a href="https://discord.gg/pJfhJX5w" target="_blank" rel="noopener">Discord</a>
+    </div>
+    <span>© 2026 DISCIPLINEX. All rights reserved.</span>
+  </footer>
+
+  <script>
+    // ROUTING: show the page that matches the hash
+    const pages = document.querySelectorAll(".page");
+    const navLinks = document.querySelectorAll("[data-link]");
+
+    function route() {
+      const id = location.hash.slice(1) || "home";
+      const target = document.getElementById(id) ? id : "home";
+      pages.forEach(p => p.classList.toggle("active", p.id === target));
+      navLinks.forEach(a => a.classList.toggle("current", a.dataset.link === target));
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    window.addEventListener("hashchange", route);
+    route();
+
+    // BACKGROUND: circles that form a mind and turn with scrolling
+    const canvas = document.getElementById("mind");
+    const ctx = canvas.getContext("2d");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W, H, cx, cy, scale, scrollP = 0, morph = 0, t = 0;
+    const particles = [];
+
+    function inMind(x, y) {
+      const left = ((x + 0.33) / 0.42) ** 2 + ((y + 0.02) / 0.48) ** 2 < 1;
+      const right = ((x - 0.33) / 0.42) ** 2 + ((y + 0.02) / 0.48) ** 2 < 1;
+      const stem = Math.abs(x) < 0.16 && y > 0.25 && y < 0.85;
+      const groove = Math.abs(x) < 0.03 && y < 0.25 && y > -0.5;
+      return (left || right || stem) && !groove;
+    }
+
+    function makeParticle(tx, ty, tz, r) {
+      return {
+        tx, ty, tz, r,
+        sx: (Math.random() - 0.5) * 2.6,
+        sy: (Math.random() - 0.5) * 2.6,
+        sz: (Math.random() - 0.5) * 2.2,
+        ph: Math.random() * Math.PI * 2,
+        spin: Math.random() * 0.8 + 0.4
+      };
+    }
+
+    while (particles.length < 160) {
+      const x = Math.random() * 2 - 1, y = Math.random() * 1.8 - 0.9;
+      if (inMind(x, y)) particles.push(makeParticle(x, y, Math.random() * 0.8 - 0.4, Math.random() * 3 + 1.5));
+    }
+    for (let i = 0; i < 40; i++) {
+      const a = Math.random() * Math.PI * 2, d = 1.1 + Math.random() * 0.4;
+      particles.push(makeParticle(Math.cos(a) * d, Math.sin(a) * d * 0.35, Math.sin(a) * d * 0.6, Math.random() * 2 + 0.8));
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const desktop = W > 850;
+      cx = desktop ? W * 0.78 : W * 0.5;
+      cy = desktop ? H * 0.42 : H * 0.3;
+      scale = Math.min(W, H) * (desktop ? 0.3 : 0.22);
+    }
+
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollP = max > 0 ? window.scrollY / max : 0;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      morph += (Math.min(1, 0.4 + scrollP * 1.5) - morph) * 0.04;
+      const angle = scrollP * Math.PI * 3 + t * 0.15;
+      const cosA = Math.cos(angle), sinA = Math.sin(angle);
+
+      const pts = particles.map(p => {
+        let x = p.sx + (p.tx - p.sx) * morph;
+        let y = p.sy + (p.ty - p.sy) * morph;
+        const z = p.sz + (p.tz - p.sz) * morph;
+        x += Math.sin(t + p.ph) * 0.015;
+        y += Math.cos(t * 0.8 + p.ph) * 0.015;
+        const xr = x * cosA + z * sinA;
+        const zr = -x * sinA + z * cosA;
+        const persp = 1 / (1 - zr * 0.35);
+        return {
+          px: cx + xr * scale * persp,
+          py: cy + y * scale * persp,
+          r: p.r * persp * (0.85 + 0.15 * Math.sin(t * p.spin * 2 + p.ph)),
+          alpha: Math.max(0.15, Math.min(0.9, 0.35 + (zr + 1) * 0.3))
+        };
+      });
+
+      if (morph > 0.5) {
+        ctx.lineWidth = 0.6;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < Math.min(i + 4, pts.length); j++) {
+            const d = Math.hypot(pts[i].px - pts[j].px, pts[i].py - pts[j].py);
+            if (d < 60) {
+              ctx.strokeStyle = `rgba(190,170,255,${(1 - d / 60) * 0.22 * morph})`;
+              ctx.beginPath();
+              ctx.moveTo(pts[i].px, pts[i].py);
+              ctx.lineTo(pts[j].px, pts[j].py);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      pts.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, Math.max(0.5, p.r), 0, Math.PI * 2);
+        ctx.fillStyle = i % 3 === 0
+          ? `rgba(220,205,255,${p.alpha})`
+          : `rgba(169,139,255,${p.alpha * 0.7})`;
+        ctx.fill();
+      });
+    }
+
+    function animate() { t += 0.016; draw(); requestAnimationFrame(animate); }
+
+    window.addEventListener("resize", () => { resize(); if (reduceMotion) draw(); });
+    window.addEventListener("scroll", () => { onScroll(); if (reduceMotion) draw(); }, { passive: true });
+
+    resize(); onScroll();
+    if (reduceMotion) { morph = 1; draw(); } else { animate(); }
+
+    // DAILY TRACKER
+    const HABITS = [
+      "Pray",
+      "Read 10 pages",
+      "Deep work session",
+      "Hardest task first",
+      "Train or walk",
+      "Sleep before midnight",
+      "No phone first hour",
+      "Reflect for 5 minutes"
+    ];
+    const MESSAGES = [
+      "Start with one check. Momentum does the rest.",
+      "Good. Keep the chain alive.",
+      "Halfway. Don't let up now.",
+      "Strong day. Protect the momentum.",
+      "Almost there. Finish the set.",
+      "Full discipline. Rest with pride."
+    ];
+
+    const STORE_KEY = "disciplinex-tracker";
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { state = {}; }
+
+    const dayKey = (offset = 0) => {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    };
+    const today = dayKey();
+
+    const habitList = document.getElementById("habitList");
+    document.getElementById("todayLabel").textContent = new Date().toLocaleDateString(undefined, {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    });
+
+    function todayChecks() {
+      if (!state[today] || state[today].length !== HABITS.length) {
+        state[today] = HABITS.map(() => false);
+      }
+      return state[today];
+    }
+
+    function calcStreak() {
+      const needed = Math.ceil(HABITS.length / 2);
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const checks = state[dayKey(-i)];
+        const count = checks ? checks.filter(Boolean).length : 0;
+        if (count >= needed) {
+          streak++;
+        } else if (i === 0) {
+          continue; // today is not finished yet, so it does not break the streak
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function render() {
+      const checks = todayChecks();
+      habitList.innerHTML = "";
+      HABITS.forEach((habit, i) => {
+        const li = document.createElement("li");
+        li.className = checks[i] ? "done" : "";
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = checks[i];
+        input.addEventListener("change", () => {
+          checks[i] = input.checked;
+          save();
+          render();
+        });
+        const span = document.createElement("span");
+        span.textContent = habit;
+        label.appendChild(input);
+        label.appendChild(span);
+        li.appendChild(label);
+        habitList.appendChild(li);
+      });
+
+      const done = checks.filter(Boolean).length;
+      document.getElementById("progressBar").style.width = Math.round((done / HABITS.length) * 100) + "%";
+      document.getElementById("scoreText").textContent = done + "/" + HABITS.length;
+      document.getElementById("streakCount").textContent = calcStreak();
+      document.getElementById("motivate").textContent = MESSAGES[Math.min(done, MESSAGES.length - 1)];
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Reset today's checks?")) {
+        state[today] = HABITS.map(() => false);
+        save();
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
